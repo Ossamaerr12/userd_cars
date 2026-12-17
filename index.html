@@ -132,7 +132,7 @@
           <div>
             <div class="flex justify-between text-sm font-bold mb-2">
               <span class="text-slate-700">سعر السيارة</span>
-              <span id="calc-price-label" class="text-blue-600">125,000 ر.س</span>
+              <span id="calc-price-label" class="text-blue-600">125,000 درهم</span>
             </div>
             <input id="calc-price" type="range" min="40000" max="350000" step="5000" value="125000" class="w-full" />
           </div>
@@ -140,7 +140,7 @@
           <div>
             <div class="flex justify-between text-sm font-bold mb-2">
               <span class="text-slate-700">الدفعة الأولى</span>
-              <span id="calc-down-label" class="text-blue-600">25,000 ر.س</span>
+              <span id="calc-down-label" class="text-blue-600">25,000 درهم</span>
             </div>
             <input id="calc-down" type="range" min="0" max="150000" step="5000" value="25000" class="w-full" />
           </div>
@@ -158,7 +158,7 @@
           <p class="text-xs font-bold text-blue-300 mb-2">القسط الشهري التقديري</p>
           <p class="text-4xl font-black text-white">
             <span id="calc-result">2,417</span>
-            <span class="text-base font-bold text-slate-300">ر.س / شهر</span>
+            <span class="text-base font-bold text-slate-300">درهم / شهر</span>
           </p>
           <p class="text-xs text-slate-400 mt-3 leading-relaxed">
             * تقدير تقريبي بنسبة ربح سنوية 4% — يعتمد القسط النهائي على جهة التمويل والسجل الائتماني.
@@ -214,7 +214,7 @@
   <footer id="contact" class="border-t border-slate-200 bg-slate-900 py-10 text-white">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
       <div>
-        <h3 class="text-lg font-black">معرض نخبة السيارات • الرياض</h3>
+        <h3 class="text-lg font-black">معرض نخبة السيارات • الرباط</h3>
         <p class="text-sm text-slate-400 mt-1">معارض الشفا • يومياً من 9:00 صباحاً حتى 10:00 مساءً</p>
       </div>
       <div class="flex flex-wrap gap-3">
@@ -371,7 +371,7 @@
             <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
               <div>
                 <span class="text-2xl font-black text-blue-600">${car.price.toLocaleString('en-US')}</span>
-                <span class="text-xs font-bold text-slate-500">ر.س</span>
+                <span class="text-xs font-bold text-slate-500">درهم</span>
               </div>
               <button type="button" data-car-id="${car.id}" class="view-car-btn rounded-xl bg-slate-900 px-4 py-2.5 text-xs sm:text-sm font-bold text-white hover:bg-blue-600 transition">
                 التفاصيل والحجز
@@ -394,14 +394,14 @@
       document.getElementById('modal-car-img').alt = car.title;
       document.getElementById('modal-car-title').textContent = car.title;
       document.getElementById('modal-car-badge').textContent = car.status;
-      document.getElementById('modal-car-price').textContent = `${car.price.toLocaleString('en-US')} ر.س`;
+      document.getElementById('modal-car-price').textContent = `${car.price.toLocaleString('en-US')} درهم`;
       document.getElementById('modal-car-specs').innerHTML = `
         <div class="rounded-xl bg-slate-50 p-3 border border-slate-100"><span class="text-slate-400 block">الموديل</span><strong class="text-slate-900">${car.year}</strong></div>
         <div class="rounded-xl bg-slate-50 p-3 border border-slate-100"><span class="text-slate-400 block">الممشى</span><strong class="text-slate-900">${car.km.toLocaleString('en-US')} كم</strong></div>
         <div class="rounded-xl bg-slate-50 p-3 border border-slate-100"><span class="text-slate-400 block">الوقود</span><strong class="text-slate-900">${car.fuel}</strong></div>
         <div class="rounded-xl bg-slate-50 p-3 border border-slate-100"><span class="text-slate-400 block">اللون</span><strong class="text-slate-900">${car.color}</strong></div>
       `;
-      const msg = `السلام عليكم، أرغب بحجز معاينة للسيارة:\n• ${car.title}\n• السعر: ${car.price.toLocaleString('en-US')} ر.س\n• الممشى: ${car.km.toLocaleString('en-US')} كم`;
+      const msg = `السلام عليكم، أرغب بحجز معاينة للسيارة:\n• ${car.title}\n• السعر: ${car.price.toLocaleString('en-US')} درهم\n• الممشى: ${car.km.toLocaleString('en-US')} كم`;
       document.getElementById('modal-wa-link').href = `https://wa.me/966500000000?text=${encodeURIComponent(msg)}`;
       carModal.classList.remove('hidden');
       carModal.classList.add('flex');
@@ -443,12 +443,12 @@
       const totalWithProfit = principal * (1 + annualRate * (months / 12));
       const monthly = Math.round(totalWithProfit / months);
 
-      document.getElementById('calc-price-label').textContent = `${price.toLocaleString('en-US')} ر.س`;
-      document.getElementById('calc-down-label').textContent = `${down.toLocaleString('en-US')} ر.س`;
+      document.getElementById('calc-price-label').textContent = `${price.toLocaleString('en-US')} درهم`;
+      document.getElementById('calc-down-label').textContent = `${down.toLocaleString('en-US')} درهم`;
       document.getElementById('calc-months-label').textContent = `${months} شهراً`;
       document.getElementById('calc-result').textContent = monthly.toLocaleString('en-US');
 
-      const waText = `السلام عليكم، حسبت قسط سيارة عبر موقعكم:\n• السعر: ${price.toLocaleString('en-US')} ر.س\n• الدفعة الأولى: ${down.toLocaleString('en-US')} ر.س\n• المدة: ${months} شهراً\n• القسط التقديري: ${monthly.toLocaleString('en-US')} ر.س/شهر`;
+      const waText = `السلام عليكم، حسبت قسط سيارة عبر موقعكم:\n• السعر: ${price.toLocaleString('en-US')} درهم\n• الدفعة الأولى: ${down.toLocaleString('en-US')} درهم\n• المدة: ${months} شهراً\n• القسط التقديري: ${monthly.toLocaleString('en-US')} درهم/شهر`;
       document.getElementById('calc-wa-btn').href = `https://wa.me/966500000000?text=${encodeURIComponent(waText)}`;
     }
     calcPrice.addEventListener('input', updateCalculator);
